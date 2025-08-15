@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section with Carousel -->
+<section class="hero">
+    <div class="hero-carousel" id="heroCarousel">
+        <div class="carousel-slide active">
+            <div class="slide-background" style="background-image: url('https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div>
+            <div class="slide-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Discover Your <span class="accent-text">Signature Scent</span></h1>
+                    <p class="hero-description">Handcrafted fragrances that capture the essence of nature's finest moments. Each bottle tells a story of premium ingredients and artisanal mastery.</p>
+                    <div class="hero-buttons">
+                        <a href="/shop" class="btn btn-primary">Shop Collection</a>
+                        <a href="/about" class="btn btn-secondary">Our Story</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="carousel-slide">
+            <div class="slide-background" style="background-image: url('https://images.pexels.com/photos/1190829/pexels-photo-1190829.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div>
+            <div class="slide-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Premium <span class="accent-text">Luxury Collection</span></h1>
+                    <p class="hero-description">Experience the finest fragrances crafted with rare ingredients from around the world. Elevate your presence with our exclusive scents.</p>
+                    <div class="hero-buttons">
+                        <a href="/shop" class="btn btn-primary">Explore Now</a>
+                        <a href="/contact" class="btn btn-secondary">Get Consultation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="carousel-slide">
+            <div class="slide-background" style="background-image: url('https://images.pexels.com/photos/1070850/pexels-photo-1070850.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div>
+            <div class="slide-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Artisanal <span class="accent-text">Craftsmanship</span></h1>
+                    <p class="hero-description">Every fragrance is meticulously crafted by master perfumers using traditional techniques and the finest natural ingredients.</p>
+                    <div class="hero-buttons">
+                        <a href="/about" class="btn btn-primary">Learn More</a>
+                        <a href="/shop" class="btn btn-secondary">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="carousel-controls">
+        <button class="carousel-btn prev" id="prevBtn">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-btn next" id="nextBtn">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+    
+    <div class="carousel-indicators">
+        <span class="indicator active" data-slide="0"></span>
+        <span class="indicator" data-slide="1"></span>
+        <span class="indicator" data-slide="2"></span>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>100% Natural</h3>
+                <p>Premium natural oils and ingredients sourced from the finest locations worldwide</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3>Award Winning</h3>
+                <p>Recognized by international fragrance experts for exceptional quality and craftsmanship</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h3>Free Shipping</h3>
+                <p>Complimentary worldwide shipping on all orders over $150 with premium packaging</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="featured-products">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Featured Collection</h2>
+            <p class="section-description">Discover our most beloved fragrances, carefully curated for the discerning connoisseur</p>
+        </div>
+        
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{{ product.image }}" alt="{{ product.name }}">
+                    <div class="product-overlay">
+                        <button class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">
+                            <i class="fas fa-shopping-bag"></i> Add to Cart
+                        </button>
+                        <a href="/product/{{ product.id }}" class="btn btn-secondary">
+                            <i class="fas fa-eye"></i> View Details
+                        </a>
+                    </div>
+                    <div class="product-badge">{{ product.category }}</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <p class="product-description">{{ product.description }}</p>
+                    <div class="product-details">
+                        <span class="product-price">${{ product.price }}</span>
+                        <span class="product-size">{{ product.size }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="section-footer">
+            <a href="/shop" class="btn btn-primary btn-large">View All Products</a>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter">
+    <div class="container">
+        <div class="newsletter-content">
+            <h2>Stay Connected</h2>
+            <p>Be the first to know about new fragrances, exclusive offers, and fragrance tips from our experts</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/carousel.js') }}"></script>
+{% endblock %}
